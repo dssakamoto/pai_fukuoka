@@ -230,4 +230,4 @@ def test_real_run_csv_and_summary_files(real_run, tmp_path):
     with open(csv_path, encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
     assert [int(r["seed"]) for r in rows] == [0, 1, 2, 3]
-    assert all(float(r["total_time_s"]) > 1 for r in rows)  # 実際にシミュレーションを回した時間
+    assert all(float(r["total_time_s"]) > 0.05 for r in rows)  # 実際にシミュレーションを回した時間 (偽の即時応答は ms 以下。速い環境では 1 試行 約 0.6 秒)
